@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load language_tags %}
 
-{% block title %}Akademik Litseyning Ustavi — SamDTU Akademik Litseyi{% endblock %}
+{% block title %}{% if LANGUAGE_CODE == 'ru' %}Устав академического лицея — SamDTU Академический лицей{% elif LANGUAGE_CODE == 'en' %}Academic Lyceum Charter — SamDTU Academic Lyceum{% else %}Akademik Litseyning Ustavi — SamDTU Akademik Litseyi{% endif %}{% endblock %}
 
 {% block content %}
 <div class="ustav-page">
@@ -9,8 +10,8 @@
   <!-- Page Hero -->
   <div class="ustav-hero">
     <div class="container">
-      <h1 class="ustav-main-title">Akademik Litseyning Ustavi</h1>
-      <p class="ustav-subtitle">Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi</p>
+      <h1 class="ustav-main-title">{% ui 'Akademik Litseyning Ustavi' %}</h1>
+      <p class="ustav-subtitle">{% ui "Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi" %}</p>
     </div>
   </div>
 
@@ -18,9 +19,60 @@
 
     <!-- TOC -->
     <nav class="ustav-toc">
-      <h3>Mundarija</h3>
+      <h3>{% ui 'Mundarija' %}</h3>
       <ol>
-        <li><a href="#kirish">Kirish</a></li>
+        <li><a href="#kirish">{% ui 'Kirish' %}</a></li>
+        {% if LANGUAGE_CODE == 'ru' %}
+        <li><a href="#umumiy">I. Общие положения</a></li>
+        <li><a href="#maqsad">II. Цели и задачи</a></li>
+        <li><a href="#talimoluvchi">III. Учащиеся</a></li>
+        <li><a href="#oquv">IV. Учебно-воспитательная и научно-методическая работа</a></li>
+        <li><a href="#tuzilish">V. Структура академического лицея</a></li>
+        <li><a href="#pedagog">VI. Педагогические работники</a></li>
+        <li><a href="#rahbarlik">VII. Руководство академическим лицеем</a></li>
+        {% elif LANGUAGE_CODE == 'en' %}
+        <li><a href="#umumiy">I. General provisions</a></li>
+        <li><a href="#maqsad">II. Goals and tasks</a></li>
+        <li><a href="#talimoluvchi">III. Students</a></li>
+        <li><a href="#oquv">IV. Academic and educational work</a></li>
+        <li><a href="#tuzilish">V. Academic lyceum structure</a></li>
+        <li><a href="#pedagog">VI. Teaching staff</a></li>
+        <li><a href="#rahbarlik">VII. Lyceum management</a></li>
+        {% elif LANGUAGE_CODE == 'en' %}
+        <section id="kirish" class="ustav-section">
+          <h2 class="ustav-chapter-title">Introduction</h2>
+          <p>This Charter governs the status, purpose, structure and activities of the Mirzo Ulugbek Samarkand State Technical University Academic Lyceum.</p>
+        </section>
+        <section id="umumiy" class="ustav-section">
+          <h2 class="ustav-chapter-title">I. General provisions</h2>
+          <div class="ustav-article"><span class="article-num">1.</span><p>The Academic Lyceum is a state secondary special education institution providing in-depth instruction and preparation for higher education.</p></div>
+          <div class="ustav-article"><span class="article-num">2.</span><p>The Lyceum operates under the Constitution and laws of Uzbekistan, applicable education regulations and this Charter.</p></div>
+        </section>
+        <section id="maqsad" class="ustav-section">
+          <h2 class="ustav-chapter-title">II. Goals and tasks</h2>
+          <div class="ustav-article"><p>The Lyceum develops students comprehensively, promotes academic excellence, supports intellectual growth and prepares graduates for higher education.</p></div>
+        </section>
+        <section id="talimoluvchi" class="ustav-section">
+          <h2 class="ustav-chapter-title">III. Students</h2>
+          <div class="ustav-article"><p>Admission is conducted according to the approved procedure. Students have the right to participate in academic and extracurricular activities and must observe Lyceum rules and national education standards.</p></div>
+        </section>
+        <section id="oquv" class="ustav-section">
+          <h2 class="ustav-chapter-title">IV. Academic and educational work</h2>
+          <div class="ustav-article"><p>Education lasts two years and follows state education standards, approved curricula and modern teaching technologies.</p></div>
+        </section>
+        <section id="tuzilish" class="ustav-section">
+          <h2 class="ustav-chapter-title">V. Lyceum structure</h2>
+          <div class="ustav-article"><p>The Lyceum operates subject departments, pedagogical and methodological councils, and student and parent organizations.</p></div>
+        </section>
+        <section id="pedagog" class="ustav-section">
+          <h2 class="ustav-chapter-title">VI. Teaching staff</h2>
+          <div class="ustav-article"><p>Teaching staff are selected according to professional requirements and regularly improve their qualifications.</p></div>
+        </section>
+        <section id="rahbarlik" class="ustav-section">
+          <h2 class="ustav-chapter-title">VII. Management</h2>
+          <div class="ustav-article"><p>The Director manages the Lyceum, ensures compliance with legislation and educational standards, chairs the pedagogical council and reports to the relevant university authority.</p></div>
+        </section>
+        {% else %}
         <li><a href="#umumiy">I. Umumiy qoidalar</a></li>
         <li><a href="#maqsad">II. Maqsad va vazifalari</a></li>
         <li><a href="#talimoluvchi">III. Ta'lim oluvchilar</a></li>
@@ -28,11 +80,100 @@
         <li><a href="#tuzilish">V. Akademik litseyning tuzilishi</a></li>
         <li><a href="#pedagog">VI. Pedagog xodimlar</a></li>
         <li><a href="#rahbarlik">VII. Akademik litseyga rahbarlik qilish</a></li>
+        {% endif %}
       </ol>
     </nav>
 
     <!-- Content -->
     <article class="ustav-content">
+      {% if LANGUAGE_CODE == 'ru' %}
+      <section id="kirish" class="ustav-section">
+        <h2 class="ustav-chapter-title">Введение</h2>
+        <p>Настоящий Устав определяет статус, цели, задачи, структуру и порядок деятельности Академического лицея Самаркандского государственного технического университета имени Мирзо Улугбека.</p>
+        <div class="ustav-info-box">
+          <h4>Устав состоит из следующих разделов:</h4>
+          <ol>
+            <li>Общие положения.</li>
+            <li>Цели и задачи образовательного учреждения.</li>
+            <li>Учащиеся академического лицея.</li>
+            <li>Учебно-воспитательная и научно-методическая работа.</li>
+            <li>Структура академического лицея.</li>
+            <li>Педагогические и воспитательные работники.</li>
+            <li>Руководство академическим лицеем.</li>
+            <li>Общественные организации.</li>
+            <li>Имущество и финансовые средства.</li>
+            <li>Реорганизация и ликвидация.</li>
+          </ol>
+        </div>
+      </section>
+      <section id="umumiy" class="ustav-section">
+        <h2 class="ustav-chapter-title">I. Общие положения</h2>
+        <div class="ustav-article"><span class="article-num">1.</span><p>Академический лицей является государственным образовательным учреждением среднего специального образования, предоставляющим углубленное обучение по выбранным направлениям, целевую подготовку к высшему образованию и комплексное интеллектуальное развитие учащихся.</p></div>
+        <div class="ustav-article"><span class="article-num">2.</span><p>Деятельность лицея осуществляется в соответствии с Конституцией и законами Республики Узбекистан, постановлениями и распоряжениями уполномоченных органов, нормативными актами в сфере образования и настоящим Уставом.</p></div>
+        <div class="ustav-article"><span class="article-num">3.</span><p>Академический лицей является самостоятельным юридическим лицом и имеет имущество, расчетные счета, печать, официальный герб и необходимые реквизиты для осуществления своей деятельности.</p></div>
+        <div class="ustav-article"><span class="article-num">4.</span><p>Полное наименование: Академический лицей Самаркандского государственного технического университета имени Мирзо Улугбека. Адрес: город Самарканд, улица Джалол Джураев, дом 65.</p></div>
+      </section>
+      <section id="maqsad" class="ustav-section">
+        <h2 class="ustav-chapter-title">II. Цели и задачи</h2>
+        <div class="ustav-article"><span class="article-num">5.</span><p>Основная цель лицея — всестороннее развитие личности учащихся, формирование культуры, национальных и общечеловеческих ценностей, создание условий для получения качественных фундаментальных и углубленных знаний.</p></div>
+        <div class="ustav-article"><span class="article-num">6.</span><p>Лицей обеспечивает отбор способных учащихся, углубленное обучение, подготовку к олимпиадам и вступительным экзаменам, внедрение современных педагогических технологий и использование научного потенциала университета.</p></div>
+        <div class="ustav-article"><span class="article-num">7.</span><p>К задачам лицея относятся повышение качества образования, развитие творческих способностей и интереса к науке, воспитание патриотизма и обеспечение успешного поступления выпускников в высшие учебные заведения.</p></div>
+      </section>
+      <section id="talimoluvchi" class="ustav-section">
+        <h2 class="ustav-chapter-title">III. Учащиеся</h2>
+        <div class="ustav-article"><p>Прием документов в академический лицей осуществляется в установленном порядке. Учащимися могут стать граждане Республики Узбекистан и иностранные граждане в соответствии с действующим законодательством.</p></div>
+        <div class="ustav-info-box">
+          <h4>Права учащихся:</h4>
+          <ul class="ustav-list">
+            <li>Свободно выбирать направление обучения в установленных пределах;</li>
+            <li>Пользоваться учебными корпусами, лабораториями, библиотекой и спортивными объектами;</li>
+            <li>Участвовать в управлении лицея через органы ученического самоуправления;</li>
+            <li>Свободно выражать свое мнение и участвовать в конкурсах и олимпиадах;</li>
+            <li>Получить диплом государственного образца и академический отпуск в установленном порядке.</li>
+          </ul>
+        </div>
+        <div class="ustav-info-box ustav-info-box--alt">
+          <h4>Обязанности учащихся:</h4>
+          <ul class="ustav-list">
+            <li>Соблюдать Устав, внутренний распорядок и санитарные нормы;</li>
+            <li>Полностью осваивать учебную программу и государственные образовательные стандарты;</li>
+            <li>Соблюдать нормы поведения и бережно относиться к имуществу лицея;</li>
+            <li>Активно участвовать в учебно-воспитательной и общественной работе.</li>
+          </ul>
+        </div>
+      </section>
+      <section id="oquv" class="ustav-section">
+        <h2 class="ustav-chapter-title">IV. Учебно-воспитательная работа</h2>
+        <div class="ustav-article"><p>Содержание обучения определяется учебными планами и программами в соответствии с государственными образовательными стандартами. Обучение осуществляется в очной форме на протяжении двух лет.</p></div>
+        <div class="ustav-article"><p>В академическом лицее используются современные педагогические и информационно-коммуникационные технологии. Численность учебной группы не превышает установленные нормативы.</p></div>
+        <div class="ustav-article"><p>Воспитательная работа проводится совместно с семьями, махаллями, общественными организациями и партнерами лицея на основе национальных и общечеловеческих ценностей.</p></div>
+      </section>
+      <section id="tuzilish" class="ustav-section">
+        <h2 class="ustav-chapter-title">V. Структура академического лицея</h2>
+        <div class="ustav-article"><p>В лицее действуют педагогический совет, методический совет, совет родителей и необходимые учебно-воспитательные подразделения.</p></div>
+        <div class="ustav-article"><p>Функционируют предметные кафедры и филиалы кафедр университета, которые обеспечивают качественное углубленное обучение.</p></div>
+      </section>
+      <section id="pedagog" class="ustav-section">
+        <h2 class="ustav-chapter-title">VI. Педагогические работники</h2>
+        <div class="ustav-article"><p>Педагогические работники привлекаются на конкурсной основе. Для них обязательны профессиональная компетентность, высшее образование и наличие педагогического стажа.</p></div>
+        <div class="ustav-article"><p>Педагогические работники проходят аттестацию, повышают квалификацию и пользуются правами и льготами в соответствии с действующим законодательством.</p></div>
+      </section>
+      <section id="rahbarlik" class="ustav-section">
+        <h2 class="ustav-chapter-title">VII. Руководство академическим лицеем</h2>
+        <div class="ustav-article"><p>Общее руководство осуществляет директор академического лицея в пределах полномочий, установленных законодательством и Уставом. Директор является председателем педагогического совета.</p></div>
+        <div class="ustav-info-box">
+          <h4>Директор академического лицея:</h4>
+          <ul class="ustav-list">
+            <li>Организует деятельность лицея и обеспечивает исполнение законодательства;</li>
+            <li>Отвечает за учебно-воспитательный процесс и качество образования;</li>
+            <li>Обеспечивает соблюдение государственных образовательных стандартов и Устава;</li>
+            <li>Принимает кадровые решения и организует повышение квалификации работников;</li>
+            <li>Сотрудничает с родителями, общественностью, махаллями и партнерами;</li>
+            <li>Обеспечивает охрану труда и безопасность в образовательной организации.</li>
+          </ul>
+        </div>
+      </section>
+      {% else %}
 
       <section id="kirish" class="ustav-section">
         <h2 class="ustav-chapter-title">Kirish</h2>
@@ -255,7 +396,7 @@
           </ul>
         </div>
       </section>
-
+      {% endif %}
     </article>
   </div>
 </div>

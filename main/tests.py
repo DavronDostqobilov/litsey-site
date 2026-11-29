@@ -28,7 +28,7 @@ class SiteLanguageTests(TestCase):
 		paths = [
 			'/', '/yangiliklar/', '/rahbariyat/', '/kafedralar/',
 			'/davlat-ramzlari/', '/fan-olimpiadalari/',
-			'/qabul-2025-2026/', '/litsey-tarixi-va-nizomi/', '/boglanish/',
+			'/qabul-2026-2027/', '/litsey-tarixi-va-nizomi/', '/boglanish/',
 		]
 		for language_code in ('uz', 'ru', 'en'):
 			self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = language_code
@@ -40,3 +40,11 @@ class SiteLanguageTests(TestCase):
 		response = self.client.post(reverse('set_language'), {'language': 'ru', 'next': '/'})
 		self.assertEqual(response.status_code, 302)
 		self.assertContains(self.client.get('/'), 'Главная')
+
+	def test_russian_charter_and_admission_render_full_sections(self):
+		self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = 'ru'
+		charter = self.client.get('/litsey-tarixi-va-nizomi/')
+		admission = self.client.get('/qabul-2026-2027/')
+		self.assertContains(charter, 'Общие положения')
+		self.assertContains(charter, 'Руководство академическим лицеем')
+		self.assertContains(admission, 'Приём')

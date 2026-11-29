@@ -151,7 +151,7 @@ class StateSymbol(models.Model):
 
 
 class AdmissionInfo(models.Model):
-    academic_year = models.CharField(max_length=20, default="2025-2026", verbose_name="O'quv yili")
+    academic_year = models.CharField(max_length=20, default="2026-2027", verbose_name="O'quv yili")
     title = models.CharField(max_length=255, verbose_name="Qabul sarlavhasi (O'zbekcha)")
     title_ru = models.CharField(max_length=255, default="", verbose_name="Qabul sarlavhasi (Ruscha)")
     title_en = models.CharField(max_length=255, default="", verbose_name="Qabul sarlavhasi (Inglizcha)")
@@ -166,7 +166,7 @@ class AdmissionInfo(models.Model):
 
     class Meta:
         verbose_name = "Qabul ma'lumoti"
-        verbose_name_plural = "Qabul 2025-2026 Ma'lumotlari"
+        verbose_name_plural = "Qabul 2026-2027 Ma'lumotlari"
 
     def __str__(self):
         return f"Qabul {self.academic_year}: {self.title}"

@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}SamDTU Akademik Litseyi{% endblock %}</title>
   <meta name="description"
-    content="Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi rasmiy sayti">
+    content="{% if LANGUAGE_CODE == 'ru' %}Официальный сайт Академического лицея Самаркандского государственного технического университета имени Мирзо Улугбека{% elif LANGUAGE_CODE == 'en' %}Official website of Mirzo Ulugbek Samarkand State Technical University Academic Lyceum{% else %}Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi rasmiy sayti{% endif %}">
   <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
   <link rel="icon" href="{% static 'images/logo.jpg' %}" type="image/jpg">
   {% block extra_head %}{% endblock %}
@@ -94,14 +94,10 @@
             </svg>
           </a>
           <ul class="dropdown-menu">
-            <li><a href="{% url 'state_symbols_detail' symbol_type='flag' %}" class="dropdown-link">O'zbekiston
-                Bayrog'i</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='emblem' %}" class="dropdown-link">O'zbekiston
-                Gerbi</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='anthem' %}" class="dropdown-link">O'zbekiston
-                Madhiyasi</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='constitution' %}"
-                class="dropdown-link">Konstitutsiya</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='flag' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi Davlat Bayrog'i" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='emblem' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi Davlat Gerbi" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='anthem' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi Davlat Madhiyasi" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='constitution' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi Konstitutsiyasi" %}</a></li>
           </ul>
         </li>
 
@@ -163,8 +159,7 @@
         <div class="footer-col">
           <h4>{% ui 'Litsey Haqida' %}</h4>
           <p style="font-size: 13.5px; line-height: 1.7; color: #cbd5e1;">
-            Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi — aniq va tabiiy
-            fanlar bo'yicha chuqurlashtirilgan bilim beruvchi zamonaviy ta'lim maskani.
+            {% ui "Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi — aniq va tabiiy fanlar bo'yicha chuqurlashtirilgan bilim beruvchi zamonaviy ta'lim maskani." %}
           </p>
         </div>
 
@@ -180,12 +175,12 @@
         </div>
 
         <div class="footer-col">
-          <h4>Davlat Ramzlari</h4>
+          <h4>{% ui 'Davlat ramzlari' %}</h4>
           <ul class="footer-links">
-            <li><a href="{% url 'state_symbols_detail' symbol_type='flag' %}">O'zbekiston Bayrog'i</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='emblem' %}">O'zbekiston Gerbi</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='anthem' %}">O'zbekiston Madhiyasi</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='constitution' %}">O'zbekiston Konstitutsiyasi</a>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='flag' %}">{% ui "O'zbekiston Respublikasi Davlat Bayrog'i" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='emblem' %}">{% ui "O'zbekiston Respublikasi Davlat Gerbi" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='anthem' %}">{% ui "O'zbekiston Respublikasi Davlat Madhiyasi" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='constitution' %}">{% ui "O'zbekiston Respublikasi Konstitutsiyasi" %}</a>
             </li>
           </ul>
         </div>
@@ -193,7 +188,7 @@
         <div class="footer-col">
           <h4>{% ui "Bog'lanish" %}</h4>
           <p style="font-size: 13.5px; color: #cbd5e1; margin-bottom: 10px;">
-            📍 Samarqand shahri, Dagbitskaya ko'chasi 45-uy
+            📍 {% if LANGUAGE_CODE == 'ru' %}г. Самарканд, улица Дагбитская, дом 45{% elif LANGUAGE_CODE == 'en' %}45 Dagbitskaya Street, Samarkand{% else %}Samarqand shahri, Dagbitskaya ko'chasi 45-uy{% endif %}
           </p>
           <p style="font-size: 13.5px; color: #cbd5e1; margin-bottom: 10px;">
             📞 +998 66 237-12-34 / +998 66 237-56-78

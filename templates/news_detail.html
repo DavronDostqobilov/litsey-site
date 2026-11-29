@@ -15,7 +15,7 @@
       <h1 style="font-size: 30px; color: var(--secondary-color); margin-bottom: 14px;">{% localized news 'title' %}</h1>
       <div style="font-size: 13.5px; color: var(--text-muted); display: flex; gap: 20px;">
         <span>📅 {{ news.created_at|date:"d F Y, H:i" }}</span>
-        <span>👁️ {{ news.views_count }} marta ko'rildi</span>
+        <span>👁️ {{ news.views_count }} {% ui "marta ko'rildi" %}</span>
       </div>
     </div>
 

@@ -9,7 +9,7 @@
   <div style="margin-bottom: 40px; text-align: center;">
     <h1 class="section-title" style="display: inline-block;">{% ui 'Litsey Rahbariyati' %}</h1>
     <p style="color: var(--text-muted); margin-top: 10px; max-width: 600px; margin-left: auto; margin-right: auto;">
-      Mirzo Ulug'bek nomidagi Samarqand Davlat Arxitektura-Qurilish Universiteti Akademik Litseyining rahbariyati va kafedra mudirlari
+      {% ui "Mirzo Ulug'bek nomidagi Samarqand Davlat Arxitektura-Qurilish Universiteti Akademik Litseyining rahbariyati va kafedra mudirlari" %}
     </p>
   </div>
 
@@ -28,11 +28,11 @@
         {% endif %}
 
         <div class="leader-details" style="text-align: left; background: var(--bg-light); padding: 14px; border-radius: 8px; margin-top: 16px;">
-          <p style="margin-bottom: 6px;">📞 <strong>Telefon:</strong> {{ leader.phone }}</p>
+          <p style="margin-bottom: 6px;">📞 <strong>{% ui 'Telefon' %}:</strong> {{ leader.phone }}</p>
           {% if leader.email %}
-            <p style="margin-bottom: 6px;">✉️ <strong>Email:</strong> {{ leader.email }}</p>
+            <p style="margin-bottom: 6px;">✉️ <strong>{% ui 'Email' %}:</strong> {{ leader.email }}</p>
           {% endif %}
-          <p>🕒 <strong>Qabul kunlari:</strong> {% localized leader 'reception_hours' %}</p>
+          <p>🕒 <strong>{% ui 'Qabul kunlari' %}:</strong> {% localized leader 'reception_hours' %}</p>
         </div>
 
         {% if leader.bio %}
@@ -42,7 +42,7 @@
         {% endif %}
       </div>
     {% empty %}
-      <p style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">Rahbariyat ma'lumotlari kiritilmoqda.</p>
+      <p style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">{% ui "Rahbariyat ma'lumotlari kiritilmoqda." %}</p>
     {% endfor %}
   </div>
 </div>

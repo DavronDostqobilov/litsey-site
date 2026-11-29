@@ -8,7 +8,7 @@
 <div class="container section-padding">
   <div style="margin-bottom: 40px; text-align: center;">
     <h1 class="section-title" style="display: inline-block;">{% ui "O'zbekiston Respublikasi Davlat Ramzlari" %}</h1>
-    <p style="color: var(--text-muted); margin-top: 10px;">Vatanimizning muqaddas ramzlari va davlat timsollari</p>
+    <p style="color: var(--text-muted); margin-top: 10px;">{% ui 'Vatanimizning muqaddas ramzlari va davlat timsollari' %}</p>
   </div>
 
   <div style="display: grid; grid-template-columns: 280px 1fr; gap: 30px;">
@@ -24,7 +24,7 @@
             </a>
           </li>
         {% empty %}
-          <li><a href="#" style="font-size: 14px; color: var(--text-muted);">Davlat ramzlari ro'yxati</a></li>
+          <li><a href="#" style="font-size: 14px; color: var(--text-muted);">{% ui "Davlat ramzlari ro'yxati" %}</a></li>
         {% endfor %}
       </ul>
     </div>

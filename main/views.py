@@ -39,8 +39,14 @@ def news_list_view(request):
     if query:
         news_qs = news_qs.filter(
             Q(title__icontains=query) |
+            Q(title_ru__icontains=query) |
+            Q(title_en__icontains=query) |
             Q(summary__icontains=query) |
-            Q(content__icontains=query)
+            Q(summary_ru__icontains=query) |
+            Q(summary_en__icontains=query) |
+            Q(content__icontains=query) |
+            Q(content_ru__icontains=query) |
+            Q(content_en__icontains=query)
         )
 
     categories = NewsCategory.objects.all()
@@ -100,7 +106,7 @@ def admission_view(request):
 
 
 def qabul_view(request):
-    """Qabul 2025-2026 ma'lumotlari sahifasi"""
+    """Qabul 2026-2027 ma'lumotlari sahifasi"""
     admission_info = AdmissionInfo.objects.filter(is_active=True).first()
     context = {
         'admission_info': admission_info,
@@ -129,7 +135,11 @@ def contact_view(request):
                 subject=subject or 'Sayt orqali murojaat',
                 message=message,
             )
-            messages.success(request, "Murojaatingiz yuborildi. Rahmat!")
+            success_messages = {
+                'ru': 'Ваше обращение отправлено. Спасибо!',
+                'en': 'Your message has been sent. Thank you!',
+            }
+            messages.success(request, success_messages.get(request.LANGUAGE_CODE, "Murojaatingiz yuborildi. Rahmat!"))
             return redirect('contact')
 
     return render(request, 'contact.html')

@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
+import os
 from main.models import (
     Banner, NewsCategory, News, Leadership, Department,
     StateSymbol, AdmissionInfo, Olympiad
@@ -13,14 +14,28 @@ class Command(BaseCommand):
 
         # 1. Superuser creation
         if not User.objects.filter(username='admin').exists():
-            User.objects.create_superuser('admin', 'admin@litsey.uz', 'admin123')
-            self.stdout.write(self.style.SUCCESS("Superuser created: username='admin', password='admin123'"))
+            password = os.getenv('DJANGO_SUPERUSER_PASSWORD')
+            if password:
+                User.objects.create_superuser(
+                    os.getenv('DJANGO_SUPERUSER_USERNAME', 'admin'),
+                    os.getenv('DJANGO_SUPERUSER_EMAIL', 'admin@litsey.uz'),
+                    password,
+                )
+                self.stdout.write(self.style.SUCCESS("Superuser created from environment variables."))
+            else:
+                self.stdout.write(self.style.WARNING(
+                    "Superuser not created: set DJANGO_SUPERUSER_PASSWORD."
+                ))
 
         # 2. Hero Banner
         if not Banner.objects.exists():
             Banner.objects.create(
                 title="MIRZO ULUGBEK NOMIDAGI SAMARQAND DAVLAT ARXITEKTURA-QURILISH UNIVERSITETI AKADEMIK LITSEYI",
+                title_ru="АКАДЕММИЧЕСКИЙ ЛИЦЕЙ САМАРКАНДСКОГО ГОСУДАРСТВЕННОГО ТЕХНИЧЕСКОГО УНИВЕРСИТЕТА ИМЕНИ МИРЗО УЛУГБЕКА",
+                title_en="ACADEMIC LYCEUM OF MIRZO ULUGBEK SAMARKAND STATE TECHNICAL UNIVERSITY",
                 subtitle="Zamonaviy bilimlar va nufuzli ta'lim maskani",
+                subtitle_ru="Современные знания и престижное образовательное учреждение",
+                subtitle_en="Modern knowledge and a prestigious educational institution",
                 image="hero_architectural.jpg",
                 order=1,
                 is_active=True
@@ -28,19 +43,19 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS("Banner created."))
 
         # 3. News Categories
-        cat_education, _ = NewsCategory.objects.get_or_create(name="Ta'lim va Fan", slug="talim-va-fan")
-        cat_events, _ = NewsCategory.objects.get_or_create(name="Tadbirlar", slug="tadbirlar")
-        cat_sports, _ = NewsCategory.objects.get_or_create(name="Sport va Madaniyat", slug="sport-va-madaniyat")
+        cat_education, _ = NewsCategory.objects.get_or_create(name="Ta'lim va Fan", slug="talim-va-fan", defaults={'name_ru': 'Образование и наука', 'name_en': 'Education and Science'})
+        cat_events, _ = NewsCategory.objects.get_or_create(name="Tadbirlar", slug="tadbirlar", defaults={'name_ru': 'Мероприятия', 'name_en': 'Events'})
+        cat_sports, _ = NewsCategory.objects.get_or_create(name="Sport va Madaniyat", slug="sport-va-madaniyat", defaults={'name_ru': 'Спорт и культура', 'name_en': 'Sports and Culture'})
 
         # 4. News Articles
         if not News.objects.exists():
             News.objects.create(
-                title="2025-2026 o'quv yili uchun qabul jarayonlari boshlandi",
-                slug="2025-2026-oquv-yili-qabul-jarayonlari",
+                title="2026-2027 o'quv yili uchun qabul jarayonlari boshlandi",
+                slug="2026-2027-oquv-yili-qabul-jarayonlari",
                 category=cat_education,
                 image="lyceum_building.jpg",
-                summary="Mirzo Ulug'bek nomidagi Samarqand Davlat Arxitektura-Qurilish Universiteti Akademik Litseyiga 9-sinf bitiruvchilaridan arizalar qabul qilinmoqda.",
-                content="SamDAQI Akademik Litseyiga 2025-2026 o'quv yili uchun qabul jarayonlari rasman start oldi. Abituriyentlar online shaklda va litsey qabul komissiyasi orqali hujjat topshirishlari mumkin. Akademik litseyda Aniq fanlar (Texnika va Iqtisod) hamda Xorijiy filologiya yo'nalishlari bo'yicha chuqurlashtirilgan mashg'ulotlar olib boriladi.",
+                summary="Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyiga 9-sinf bitiruvchilaridan arizalar qabul qilinmoqda.",
+                content="SamDAQI Akademik Litseyiga 2026-2027 o'quv yili uchun qabul jarayonlari rasman boshlandi. Abituriyentlar online shaklda va litsey qabul komissiyasi orqali hujjat topshirishlari mumkin. Akademik litseyda aniq fanlar (texnika va iqtisod) hamda xorijiy filologiya yo'nalishlari bo'yicha chuqurlashtirilgan mashg'ulotlar olib boriladi.",
                 is_featured=True,
                 views_count=142
             )
@@ -155,10 +170,16 @@ class Command(BaseCommand):
         # 8. Admission Info
         if not AdmissionInfo.objects.exists():
             AdmissionInfo.objects.create(
-                academic_year="2025-2026",
-                title="2025-2026 o'quv yili uchun abituriyentlarni qabul qilish tartibi",
-                content="Akademik litseyga hujjatlar qabul qilish 2025-yil 10-iyundan 10-julgacha davom etadi. Qabul imtihonlari 2 bosqichda: yozma ish va DTM test sinovlari shaklida o'tkaziladi.",
-                quota_info="Jami qabul kvotasi: 240 ta o'rin. Aniq fanlar (Texnika): 120 ta, Aniq fanlar (Iqtisod): 60 ta, Xorijiy filologiya: 60 ta."
+                academic_year="2026-2027",
+                title="2026-2027 o'quv yili uchun abituriyentlarni qabul qilish tartibi",
+                title_ru="Порядок приема абитуриентов на 2026-2027 учебный год",
+                title_en="Admission procedure for the 2026-2027 academic year",
+                content="Akademik litseyga hujjatlar qabul qilish 2026-yil 10-iyundan 10-iyulgacha davom etadi. Qabul imtihonlari 2 bosqichda: yozma ish va DTM test sinovlari shaklida o'tkaziladi.",
+                content_ru="Прием документов осуществляется приемной комиссией лицея. Конкурс проводится в два этапа: письменная работа и тестовые испытания.",
+                content_en="Documents are accepted by the lyceum admissions commission. The competition consists of two stages: a written exam and test examinations.",
+                quota_info="Jami qabul kvotasi: 240 ta o'rin. Aniq fanlar (Texnika): 120 ta, Aniq fanlar (Iqtisod): 60 ta, Xorijiy filologiya: 60 ta.",
+                quota_info_ru="Общая квота: 240 мест. Техническое направление: 120, экономическое направление: 60, иностранная филология: 60.",
+                quota_info_en="Total quota: 240 places. Technical program: 120, economics program: 60, foreign philology: 60."
             )
             self.stdout.write(self.style.SUCCESS("Admission info seeded."))
 

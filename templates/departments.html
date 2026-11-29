@@ -8,7 +8,7 @@
 <div class="container section-padding">
   <div style="margin-bottom: 40px;">
     <h1 class="section-title">{% ui "Kafedralar va O'quv Yo'nalishlari" %}</h1>
-    <p style="color: var(--text-muted); margin-top: 10px;">Litseyimizda faoliyat yuritayotgan kafedralar va yo'nalishlar haqida ma'lumot</p>
+    <p style="color: var(--text-muted); margin-top: 10px;">{% ui "Litseyimizda faoliyat yuritayotgan kafedralar va yo'nalishlar haqida ma'lumot" %}</p>
   </div>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px;">
@@ -27,12 +27,12 @@
 
         {% if dept.head_name %}
           <div style="border-top: 1px solid var(--border-color); padding-top: 14px; font-size: 13.5px; color: #334155;">
-            👤 <strong>Kafedra mudiri:</strong> {% localized dept 'head_name' %}
+            👤 <strong>{% ui 'Kafedra mudiri' %}:</strong> {% localized dept 'head_name' %}
           </div>
         {% endif %}
       </div>
     {% empty %}
-      <p style="color: var(--text-muted);">Kafedralar ma'lumotlari tez orada joylashtiriladi.</p>
+      <p style="color: var(--text-muted);">{% ui "Kafedralar ma'lumotlari tez orada joylashtiriladi." %}</p>
     {% endfor %}
   </div>
 </div>
