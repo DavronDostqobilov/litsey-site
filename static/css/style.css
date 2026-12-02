@@ -820,6 +820,35 @@ footer {
   margin: 0 auto;
 }
 
+.ustav-downloads {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.ustav-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,0.38);
+  border-radius: 999px;
+  color: #ffffff;
+  background: rgba(255,255,255,0.10);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.ustav-download:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
 .ustav-container {
   padding-top: 50px;
   padding-bottom: 80px;

@@ -30,7 +30,7 @@ class Command(BaseCommand):
         # 2. Hero Banner
         if not Banner.objects.exists():
             Banner.objects.create(
-                title="MIRZO ULUGBEK NOMIDAGI SAMARQAND DAVLAT ARXITEKTURA-QURILISH UNIVERSITETI AKADEMIK LITSEYI",
+                title="MIRZO ULUG‘BEK NOMIDAGI SAMARQAND DAVLAT TEXNIKA UNIVERSITETI AKADEMIK LITSEYI",
                 title_ru="АКАДЕММИЧЕСКИЙ ЛИЦЕЙ САМАРКАНДСКОГО ГОСУДАРСТВЕННОГО ТЕХНИЧЕСКОГО УНИВЕРСИТЕТА ИМЕНИ МИРЗО УЛУГБЕКА",
                 title_en="ACADEMIC LYCEUM OF MIRZO ULUGBEK SAMARKAND STATE TECHNICAL UNIVERSITY",
                 subtitle="Zamonaviy bilimlar va nufuzli ta'lim maskani",

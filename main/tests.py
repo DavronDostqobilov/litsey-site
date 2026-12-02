@@ -4,6 +4,7 @@ from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .models import Banner
+from .middleware import to_new_uzbek_alphabet
 
 
 class LocalizedContentTests(SimpleTestCase):
@@ -22,6 +23,12 @@ class LocalizedContentTests(SimpleTestCase):
 	def test_falls_back_to_uzbek_when_translation_is_empty(self):
 		self.assertEqual(self.render_title('en', title_en=''), 'Uzbek title')
 
+	def test_new_uzbek_alphabet_replacements(self):
+		self.assertEqual(
+			to_new_uzbek_alphabet("O'zbekiston, G'ani, Shahar, Choy, so'nggi"),
+			"Özbekiston, Ğani, Şahar, Çoy, sönggi",
+		)
+
 
 class SiteLanguageTests(TestCase):
 	def test_main_pages_render_in_all_supported_languages(self):
@@ -35,6 +42,22 @@ class SiteLanguageTests(TestCase):
 			for path in paths:
 				with self.subTest(language=language_code, path=path):
 					self.assertEqual(self.client.get(path).status_code, 200)
+
+	def test_leadership_uses_technical_university_name(self):
+		expected_names = {
+			'uz': "Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi",
+			'ru': 'Академического лицея Самаркандского государственного технического университета имени Мирзо Улугбека',
+			'en': 'Mirzo Ulugbek Samarkand State Technical University Academic Lyceum',
+		}
+		for language_code, expected_name in expected_names.items():
+			with self.subTest(language=language_code):
+				self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = language_code
+				response = self.client.get('/rahbariyat/')
+				if language_code == 'uz':
+					self.assertContains(response, 'Texnika Universiteti Akademik Litseyi')
+					self.assertNotContains(response, 'Arxitektura-Qurilish')
+				else:
+					self.assertContains(response, expected_name)
 
 	def test_language_switch_translates_navigation(self):
 		response = self.client.post(reverse('set_language'), {'language': 'ru', 'next': '/'})
