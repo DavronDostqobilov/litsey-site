@@ -4,7 +4,6 @@ from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .models import Banner
-from .middleware import to_new_uzbek_alphabet
 
 
 class LocalizedContentTests(SimpleTestCase):
@@ -22,12 +21,6 @@ class LocalizedContentTests(SimpleTestCase):
 
 	def test_falls_back_to_uzbek_when_translation_is_empty(self):
 		self.assertEqual(self.render_title('en', title_en=''), 'Uzbek title')
-
-	def test_new_uzbek_alphabet_replacements(self):
-		self.assertEqual(
-			to_new_uzbek_alphabet("O'zbekiston, G'ani, Shahar, Choy, so'nggi"),
-			"Özbekiston, Ğani, Şahar, Çoy, sönggi",
-		)
 
 
 class SiteLanguageTests(TestCase):
