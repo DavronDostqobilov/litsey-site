@@ -22,6 +22,50 @@ class LocalizedContentTests(SimpleTestCase):
 	def test_falls_back_to_uzbek_when_translation_is_empty(self):
 		self.assertEqual(self.render_title('en', title_en=''), 'Uzbek title')
 
+	def test_uzbek_fallback_uses_new_alphabet(self):
+		self.request.LANGUAGE_CODE = 'uz'
+		banner = Banner(title="Oʻzbek tili: togʻ, shahar, choy")
+		template = Template("{% load language_tags %}{% localized banner 'title' %}")
+		rendered = template.render(Context({'request': self.request, 'banner': banner}))
+		self.assertEqual(rendered, 'Özbek tili: toğ, şahar, çoy')
+
+
+class NewUzbekAlphabetUITests(SimpleTestCase):
+	def setUp(self):
+		self.request = RequestFactory().get('/')
+
+	def render_ui(self, language_code, text):
+		self.request.LANGUAGE_CODE = language_code
+		template = Template("{% load language_tags %}{% ui text %}")
+		return template.render(Context({'request': self.request, 'text': text}))
+
+	def test_ui_text_is_converted_for_uzbek(self):
+		self.assertEqual(
+			self.render_ui('uz', "O'quvchilar uchun"),
+			'Öquvçilar uçun',
+		)
+
+	def test_ui_translations_still_work_with_new_alphabet_source(self):
+		self.assertEqual(self.render_ui('ru', 'Öquvchilar uçun'), 'Ученикам')
+		self.assertEqual(self.render_ui('en', 'Öquvchilar uçun'), 'For students')
+
+	def test_stats_and_footer_text_are_translated(self):
+		self.assertEqual(
+			self.render_ui('ru', 'Otm Kiriş Körsatkiç %'),
+			'Показатель поступления в ООТГ %',
+		)
+		self.assertEqual(
+			self.render_ui('en', 'Zamonaviy öquv xonalari'),
+			'Modern classrooms',
+		)
+		self.assertEqual(
+			self.render_ui(
+				'en',
+				'Mirzo Uluğbek nomidagi Samarqand davlat texnika universiteti akademik litseyi.',
+			),
+			'Mirzo Ulugbek Samarkand State Technical University Academic Lyceum.',
+		)
+
 
 class SiteLanguageTests(TestCase):
 	def test_main_pages_render_in_all_supported_languages(self):

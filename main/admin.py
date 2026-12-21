@@ -2,12 +2,12 @@ from django.contrib import admin
 from django.utils.html import format_html
 
 from .models import (
-    Banner, NewsCategory, News, Leadership, Department,
+    Banner, NewsCategory, News, NewsImage, Leadership, Department,
     StateSymbol, AdmissionInfo, AdmissionApplication, Olympiad, ContactMessage
 )
 
-admin.site.site_header = "SamDAQI Akademik Litseyi Boshqaruv Paneli"
-admin.site.site_title = "Akademik Litsey Admin"
+admin.site.site_header = "SamDTU Akademik Litseyi Boshqaruv Paneli"
+admin.site.site_title = "SamDTU Akademik Litsey Admin"
 admin.site.index_title = "Sayt Ma'lumotlarini Boshqarish"
 
 @admin.register(Banner)
@@ -28,12 +28,28 @@ class NewsCategoryAdmin(admin.ModelAdmin):
     list_display = ('name', 'slug')
     prepopulated_fields = {'slug': ('name',)}
 
+
+class NewsImageInline(admin.TabularInline):
+    model = NewsImage
+    extra = 9
+    max_num = 9
+    fields = ('image', 'order')
+    verbose_name = "Qo‘shimcha rasm"
+    verbose_name_plural = "Qo‘shimcha rasmlar (muqova bilan jami 10 tagacha)"
+
+
 @admin.register(News)
 class NewsAdmin(admin.ModelAdmin):
     list_display = ('image_preview', 'title', 'category', 'is_featured', 'views_count', 'created_at')
     list_filter = ('category', 'is_featured', 'created_at')
     search_fields = ('title', 'summary', 'content')
     prepopulated_fields = {'slug': ('title',)}
+    inlines = (NewsImageInline,)
+    fields = (
+        'title', 'title_ru', 'title_en', 'slug', 'category', 'image',
+        'summary', 'summary_ru', 'summary_en', 'content', 'content_ru',
+        'content_en', 'is_featured', 'views_count', 'created_at',
+    )
 
     def image_preview(self, obj):
         if obj.image:

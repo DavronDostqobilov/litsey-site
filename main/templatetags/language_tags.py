@@ -2,22 +2,60 @@ from django import template
 
 register = template.Library()
 
+
+def to_new_uzbek_alphabet(text):
+    """Convert display text from the legacy Uzbek Latin alphabet."""
+    if text is None:
+        return ''
+
+    text = str(text)
+    replacements = (
+        ('O‘', 'Ö'), ('o‘', 'ö'), ('Oʼ', 'Ö'), ('oʼ', 'ö'),
+        ('Oʻ', 'Ö'), ('oʻ', 'ö'), ("O'", 'Ö'), ("o'", 'ö'),
+        ('G‘', 'Ğ'), ('g‘', 'ğ'), ('Gʼ', 'Ğ'), ('gʼ', 'ğ'),
+        ('Gʻ', 'Ğ'), ('gʻ', 'ğ'), ("G'", 'Ğ'), ("g'", 'ğ'),
+        ('SH', 'Ş'), ('Sh', 'Ş'), ('sh', 'ş'),
+        ('CH', 'Ç'), ('Ch', 'Ç'), ('ch', 'ç'),
+    )
+    for legacy, current in replacements:
+        text = text.replace(legacy, current)
+    return text
+
+
+def canonical_uzbek_text(text):
+    """Canonical key for matching UI strings written in either alphabet."""
+    text = to_new_uzbek_alphabet(text)
+    text = (
+        text.replace('Ö', 'O').replace('ö', 'o')
+        .replace('Ğ', 'G').replace('ğ', 'g')
+        .replace('Ş', 'Sh').replace('ş', 'sh')
+        .replace('Ç', 'Ch').replace('ç', 'ch')
+    )
+    return ''.join(
+        character for character in text.casefold()
+        if character not in {"'", '‘', 'ʼ', 'ʻ'}
+    )
+
+
 UI_TRANSLATIONS = {
     'Asosiy': {'ru': 'Главная', 'en': 'Home'},
     "Litsey va ta'lim": {'ru': 'Лицей и образование', 'en': 'Lyceum and education'},
     'Rahbariyat': {'ru': 'Руководство', 'en': 'Leadership'},
-    "Kafedralar va Yo'nalishlar": {'ru': 'Кафедры и направления', 'en': 'Departments and programs'},
+    "Kafedralar va yo'nalishlar": {'ru': 'Кафедры и направления', 'en': 'Departments and programs'},
     'Litsey Tarixi va Nizomi': {'ru': 'История и устав лицея', 'en': 'Lyceum history and charter'},
-    'Litsey nizomi va Odob-axloq qoidasi': {'ru': 'Устав лицея и правила внутреннего распорядка', 'en': 'Lyceum charter and conduct rules'},
+    'Litsey nizomi va odob-axloq qoidasi': {'ru': 'Устав лицея и правила внутреннего распорядка', 'en': 'Lyceum charter and conduct rules'},
     "O'quvchilar uchun": {'ru': 'Ученикам', 'en': 'For students'},
-    'Dars va Imtihon jadvali': {'ru': 'Расписание занятий и экзаменов', 'en': 'Class and exam schedules'},
+    'Dars va imtihon jadvali': {'ru': 'Расписание занятий и экзаменов', 'en': 'Class and exam schedules'},
     'To\'garaklar va Klubatlar': {'ru': 'Кружки и клубы', 'en': 'Clubs and activities'},
-    'Elektron Kutubxona': {'ru': 'Электронная библиотека', 'en': 'Digital library'},
+    "To'garaklar va klublar": {'ru': 'Кружки и клубы', 'en': 'Clubs and activities'},
+    'Elektron kutubxona': {'ru': 'Электронная библиотека', 'en': 'Digital library'},
     'Yangiliklar': {'ru': 'Новости', 'en': 'News'},
     "Ma'lumotlar": {'ru': 'Информация', 'en': 'Information'},
-    'Statistika va Yutuqlar': {'ru': 'Статистика и достижения', 'en': 'Statistics and achievements'},
+    'Statistika va yutuqlar': {'ru': 'Статистика и достижения', 'en': 'Statistics and achievements'},
     'Ochiq ma\'lumotlar': {'ru': 'Открытые данные', 'en': 'Open data'},
     'Davlat ramzlari': {'ru': 'Государственные символы', 'en': 'National symbols'},
+    'Murojaatlar': {'ru': 'Обращения', 'en': 'Requests'},
+    'Qabul 2027-2028': {'ru': 'Приём 2027-2028', 'en': 'Admissions 2027-2028'},
     'Qabul 2026-2027': {'ru': 'Приём 2026-2027', 'en': 'Admissions 2026-2027'},
     'Fan olimpiadalari': {'ru': 'Предметные олимпиады', 'en': 'Subject Olympiads'},
     "Olimpiada e'lonlari": {'ru': 'Объявления об олимпиадах', 'en': 'Olympiad announcements'},
@@ -33,9 +71,15 @@ UI_TRANSLATIONS = {
     "O'quvchilar Soni": {'ru': 'Количество учеников', 'en': 'Number of students'},
     "Malakali O'qituvchilar": {'ru': 'Квалифицированные преподаватели', 'en': 'Qualified teachers'},
     'Zamonaviy Laboratoriyalar': {'ru': 'Современные лаборатории', 'en': 'Modern laboratories'},
+    'Otm Kiriş Körsatkiç %': {'ru': 'Показатель поступления в ООТГ %', 'en': 'OOTG Admission Rate %'},
+    'Zamonaviy öquv xonalari': {'ru': 'Современные учебные помещения', 'en': 'Modern classrooms'},
+    'Mirzo Uluğbek nomidagi Samarqand davlat texnika universiteti akademik litseyi.': {
+        'ru': 'Академический лицей Самаркандского государственного технического университета имени Мирзо Улугбека.',
+        'en': 'Mirzo Ulugbek Samarkand State Technical University Academic Lyceum.',
+    },
     "Litseyimizdagi eng so'nggi yangilik va voqealar bilan tanishing": {'ru': 'Последние новости и события нашего лицея', 'en': 'The latest news and events from our lyceum'},
-    'Barcha yangiliklar &rarr;': {'ru': 'Все новости &rarr;', 'en': 'All news &rarr;'},
-    "Batafsil o'qish &rarr;": {'ru': 'Читать далее &rarr;', 'en': 'Read more &rarr;'},
+    'Barcha yangiliklar': {'ru': 'Все новости', 'en': 'All news'},
+    "Batafsil o'qish": {'ru': 'Читать далее', 'en': 'Read more'},
     'Hozircha yangiliklar joylanmagan.': {'ru': 'Пока новостей нет.', 'en': 'No news has been published yet.'},
     'Litsey Rahbariyati': {'ru': 'Руководство лицея', 'en': 'Lyceum leadership'},
     'Kafedralar va O\'quv Yo\'nalishlari': {'ru': 'Кафедры и учебные направления', 'en': 'Departments and academic programs'},
@@ -64,7 +108,7 @@ UI_TRANSLATIONS = {
     'Murojaat mavzusi': {'ru': 'Тема обращения', 'en': 'Message subject'},
     'Xabar matni *': {'ru': 'Текст сообщения *', 'en': 'Message *'},
     'Xabaringizni shu yerga yozing...': {'ru': 'Напишите сообщение здесь...', 'en': 'Write your message here...'},
-    'Xabarni Yuborish &rarr;': {'ru': 'Отправить сообщение &rarr;', 'en': 'Send message &rarr;'},
+    'Xabarni Yuborish': {'ru': 'Отправить сообщение', 'en': 'Send message'},
     'Qabul muddati': {'ru': 'Сроки приёма', 'en': 'Admission period'},
     'Umumiy kvota': {'ru': 'Общая квота', 'en': 'Total quota'},
     'Imtihon shakli': {'ru': 'Формат экзамена', 'en': 'Exam format'},
@@ -133,13 +177,45 @@ UI_TRANSLATIONS = {
     'Birinchi bosqich — Yozma imtihon': {'ru': 'Первый этап — письменный экзамен', 'en': 'First stage — written exam'},
     'Ikkinchi bosqich — DTM test': {'ru': 'Второй этап — тест DTM', 'en': 'Second stage — DTM test'},
     'Natijalar e\'lon qilinishi': {'ru': 'Объявление результатов', 'en': 'Results announcement'},
+    'Tanlangan yönaliş böyiça test topshiriqlari': {
+        'ru': 'Тестовые задания по выбранному направлению',
+        'en': 'Test tasks according to the selected program',
+    },
+    "Umumiy örta ta'lim maktabining 9-sinf bitiruvçilari": {
+        'ru': 'Выпускники 9-х классов общеобразовательных школ',
+        'en': 'Graduates of grade 9 of general secondary schools',
+    },
+    'Yangi öquv yili': {'ru': 'Новый учебный год', 'en': 'New academic year'},
+    'Akademik litseyni bitirgan öquvçilarga diplom va yönalişi böyiça mutaxassislik sertifikati beriladi.': {
+        'ru': 'Выпускникам академического лицея выдаются диплом и сертификат специалиста по направлению.',
+        'en': 'Academic lyceum graduates receive a diploma and a specialist certificate in their program.',
+    },
+    'Öqiş muddati-2 yil, qöşni viloyatlar va uzoq tumanlardan kelgan öquvçilar imtiyozli ovqatlanish hamda yotoqxona bilan taʼminlanadi.': {
+        'ru': 'Срок обучения — 2 года. Учащиеся из соседних областей и отдалённых районов обеспечиваются льготным питанием и общежитием.',
+        'en': 'The study period is 2 years. Students from neighboring regions and remote districts are provided with preferential meals and dormitory accommodation.',
+    },
+    'Ota-ona passport nusxasi': {'ru': 'Копия паспорта родителей', 'en': 'Copy of the parents’ passports'},
+    'Hujjatlarni my.edu.uz platformasi orqali topshirish mumkin.': {
+        'ru': 'Документы можно подать через платформу my.edu.uz.',
+        'en': 'Documents can be submitted through the my.edu.uz platform.',
+    },
+    'Birinchi bosqich — Ijodiy ish': {'ru': 'Первый этап — творческая работа', 'en': 'First stage — creative work'},
+    "Faqat Aniq fanlar-3 (Dizayn-matematika, rasm, chizmachilik) yönalishi uchun ijodiy ish.": {
+        'ru': 'Творческая работа только для направления «Точные науки-3 (дизайн-математика, рисунок, черчение)».',
+        'en': 'Creative work only for the Exact sciences-3 (Design-mathematics, drawing, drafting) program.',
+    },
+    'Ikkinchi bosqich — Test topshiriqlari': {'ru': 'Второй этап — тестовые задания', 'en': 'Second stage — test tasks'},
+    "Tanlangan yönaliş böyiça Bilim va malakalarni baholaş agentligi tamonidan test topshiriqlari.": {
+        'ru': 'Тестовые задания Агентства по оценке знаний и квалификации по выбранному направлению.',
+        'en': 'Test tasks by the Agency for Assessment of Knowledge and Skills according to the selected program.',
+    },
     'Akademik Litseyning Ustavi': {'ru': 'Устав академического лицея', 'en': 'Academic Lyceum Charter'},
     'Mundarija': {'ru': 'Содержание', 'en': 'Contents'},
     'Kirish': {'ru': 'Введение', 'en': 'Introduction'},
-    "O'zbekiston Respublikasi Davlat Bayrog'i": {'ru': 'Государственный флаг Республики Узбекистан', 'en': 'State Flag of the Republic of Uzbekistan'},
-    "O'zbekiston Respublikasi Davlat Gerbi": {'ru': 'Государственный герб Республики Узбекистан', 'en': 'State Emblem of the Republic of Uzbekistan'},
-    "O'zbekiston Respublikasi Davlat Madhiyasi": {'ru': 'Государственный гимн Республики Узбекистан', 'en': 'State Anthem of the Republic of Uzbekistan'},
-    "O'zbekiston Respublikasi Konstitutsiyasi": {'ru': 'Конституция Республики Узбекистан', 'en': 'Constitution of the Republic of Uzbekistan'},
+    "O'zbekiston Respublikasi davlat bayrog'i": {'ru': 'Государственный флаг Республики Узбекистан', 'en': 'State Flag of the Republic of Uzbekistan'},
+    "O'zbekiston Respublikasi davlat gerbi": {'ru': 'Государственный герб Республики Узбекистан', 'en': 'State Emblem of the Republic of Uzbekistan'},
+    "O'zbekiston Respublikasi davlat madhiyasi": {'ru': 'Государственный гимн Республики Узбекистан', 'en': 'State Anthem of the Republic of Uzbekistan'},
+    "O'zbekiston Respublikasi konstitutsiyasi": {'ru': 'Конституция Республики Узбекистан', 'en': 'Constitution of the Republic of Uzbekistan'},
     'Asosiy — SamDTU Akademik Litseyi': {'ru': 'Главная — Академический лицей SamDTU', 'en': 'Home — SamDTU Academic Lyceum'},
     "3×4 o'lchamdagi 6 dona rangli fotosurat": {'ru': '6 цветных фотографий размером 3×4', 'en': 'Six 3×4 color photographs'},
     "Kvotalar va yo'nalishlar": {'ru': 'Квоты и направления', 'en': 'Quotas and programs'},
@@ -157,10 +233,21 @@ def localized(context, instance, field_name):
         translated_value = getattr(instance, f'{field_name}_{language_code}', '')
         if translated_value:
             return translated_value
-    return getattr(instance, field_name, '')
+    value = getattr(instance, field_name, '')
+    if language_code == 'uz':
+        return to_new_uzbek_alphabet(value)
+    return value
 
 
 @register.simple_tag(takes_context=True)
 def ui(context, text):
     language_code = context['request'].LANGUAGE_CODE
-    return UI_TRANSLATIONS.get(text, {}).get(language_code, text)
+    canonical_text = canonical_uzbek_text(text)
+    for source_text, translations in UI_TRANSLATIONS.items():
+        if canonical_uzbek_text(source_text) == canonical_text:
+            if language_code in {'ru', 'en'}:
+                return translations.get(language_code, text)
+            break
+    if language_code == 'uz':
+        return to_new_uzbek_alphabet(text)
+    return text

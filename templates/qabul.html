@@ -2,7 +2,7 @@
 {% load static %}
 {% load language_tags %}
 
-{% block title %}{% ui 'Qabul 2026-2027' %} — SamDTU Akademik Litseyi{% endblock %}
+{% block title %}{% ui 'Qabul 2027-2028' %} — SamDTU Akademik Litseyi{% endblock %}
 
 {% block content %}
 <div class="qabul-page">
@@ -10,8 +10,8 @@
   <!-- Page Hero -->
   <div class="qabul-hero">
     <div class="container">
-      <h1 class="qabul-hero-title">{% ui 'Qabul 2026-2027' %}</h1>
-        <p class="qabul-hero-sub">{% ui "Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi" %}</p>
+      <h1 class="qabul-hero-title">{% ui 'Qabul 2027-2028' %}</h1>
+        <p class="qabul-hero-sub">{% ui "Mirzo Uluğbek nomidagi Samarqand davlat texnika universiteti akademik litseyi" %}</p>
     </div>
   </div>
 
@@ -22,46 +22,35 @@
       <div class="qabul-card">
         <div class="qabul-card-icon">📅</div>
         <div class="qabul-card-label">{% ui 'Qabul muddati' %}</div>
-        <div class="qabul-card-value">{% if LANGUAGE_CODE == 'ru' %}С 10 июня по 10 июля 2026 года{% elif LANGUAGE_CODE == 'en' %}10 June to 10 July 2026{% else %}2026-yil 10-iyundan 10-iyulgacha{% endif %}</div>
+        <div class="qabul-card-value">{% if LANGUAGE_CODE == 'ru' %}Ежегодно с 10 июня по 10 июля{% elif LANGUAGE_CODE == 'en' %}Every year, 10 June to 10 July{% else %}Har yili 10-iyundan 10-iyulgacha{% endif %}</div>
       </div>
       <div class="qabul-card">
         <div class="qabul-card-icon">👥</div>
         <div class="qabul-card-label">{% ui 'Umumiy kvota' %}</div>
-        <div class="qabul-card-value">{% if LANGUAGE_CODE == 'ru' %}240 мест{% elif LANGUAGE_CODE == 'en' %}240 places{% else %}240 o'rin{% endif %}</div>
+        <div class="qabul-card-value">{% if LANGUAGE_CODE == 'ru' %}208 мест{% elif LANGUAGE_CODE == 'en' %}208 places{% else %}208 o'rin{% endif %}</div>
       </div>
       <div class="qabul-card">
         <div class="qabul-card-icon">📝</div>
         <div class="qabul-card-label">{% ui 'Imtihon shakli' %}</div>
-        <div class="qabul-card-value">{% ui '2 bosqichli: yozma + DTM test' %}</div>
+        <div class="qabul-card-value">{% ui 'Tanlangan yönaliş böyiça test topshiriqlari' %}</div>
       </div>
       <div class="qabul-card">
         <div class="qabul-card-icon">🎓</div>
         <div class="qabul-card-label">{% ui 'Talabgor' %}</div>
-        <div class="qabul-card-value">{% ui '9-sinfni bitirganlar' %}</div>
+        <div class="qabul-card-value">{% ui "Umumiy örta ta'lim maktabining 9-sinf bitiruvçilari" %}</div>
       </div>
+    </div>
+
+    <div class="qabul-section-box" style="margin-bottom: 24px;">
+      <h2 class="qabul-section-title">{% ui 'Yangi öquv yili' %}</h2>
+      <p>{% ui "Akademik litseyni bitirgan öquvçilarga diplom va yönalişi böyiça mutaxassislik sertifikati beriladi." %}</p>
+      <p>{% ui "Öqiş muddati-2 yil, qöşni viloyatlar va uzoq tumanlardan kelgan öquvçilar imtiyozli ovqatlanish hamda yotoqxona bilan taʼminlanadi." %}</p>
     </div>
 
     <div class="qabul-grid">
 
       <!-- Left Column -->
       <div class="qabul-left">
-
-        <!-- Admission Info from DB -->
-        {% if admission_info %}
-        <div class="qabul-section-box">
-          <h2 class="qabul-section-title">{% localized admission_info 'title' %}</h2>
-          <div class="qabul-text-content">
-            {% localized admission_info 'content' as localized_content %}
-            {{ localized_content|linebreaks }}
-          </div>
-          {% if admission_info.quota_info %}
-          <div class="qabul-quota-box">
-            <h4>📊 {% ui "Kvotalar va yo'nalishlar" %}</h4>
-            <p>{% localized admission_info 'quota_info' %}</p>
-          </div>
-          {% endif %}
-        </div>
-        {% endif %}
 
         <!-- Yo'nalishlar -->
         <div class="qabul-section-box">
@@ -70,29 +59,29 @@
             <div class="qabul-direction-item">
               <div class="direction-badge">1</div>
               <div>
-                <strong>{% ui "Aniq fanlar — Texnika yo'nalishi" %}</strong>
-                <p>{% if LANGUAGE_CODE == 'ru' %}Математика · Физика · Английский язык{% elif LANGUAGE_CODE == 'en' %}Mathematics · Physics · English{% else %}Matematika · Fizika · Ingliz tili{% endif %}</p>
+                <strong>{% if LANGUAGE_CODE == 'ru' %}3910001 — Точные науки-1{% elif LANGUAGE_CODE == 'en' %}3910001 — Exact sciences-1{% else %}3910001 — Aniq fanlar-1{% endif %}</strong>
+                <p>{% if LANGUAGE_CODE == 'ru' %}Математика, физика{% elif LANGUAGE_CODE == 'en' %}Mathematics, Physics{% else %}Matematika, fizika{% endif %}</p>
               </div>
             </div>
             <div class="qabul-direction-item">
               <div class="direction-badge">2</div>
               <div>
-                <strong>{% ui "Aniq fanlar — Iqtisod yo'nalishi" %}</strong>
-                <p>{% if LANGUAGE_CODE == 'ru' %}Математика · Английский язык · Родной язык{% elif LANGUAGE_CODE == 'en' %}Mathematics · English · Native language{% else %}Matematika · Ingliz tili · Ona tili{% endif %}</p>
+                <strong>{% if LANGUAGE_CODE == 'ru' %}3910002 — Точные науки-2{% elif LANGUAGE_CODE == 'en' %}3910002 — Exact sciences-2{% else %}3910002 — Aniq fanlar-2{% endif %}</strong>
+                <p>{% if LANGUAGE_CODE == 'ru' %}Математика, английский язык{% elif LANGUAGE_CODE == 'en' %}Mathematics, English{% else %}Matematika · ingliz tili{% endif %}</p>
               </div>
             </div>
             <div class="qabul-direction-item">
               <div class="direction-badge">3</div>
               <div>
-                <strong>{% ui "Tabiiy fanlar yo'nalishi" %}</strong>
-                <p>{% if LANGUAGE_CODE == 'ru' %}Химия · Биология · Родной язык{% elif LANGUAGE_CODE == 'en' %}Chemistry · Biology · Native language{% else %}Kimyo · Biologiya · Ona tili{% endif %}</p>
+                <strong>{% if LANGUAGE_CODE == 'ru' %}3910003 — Точные науки-3{% elif LANGUAGE_CODE == 'en' %}3910003 — Exact sciences-3{% else %}3910003 — Aniq fanlar-3{% endif %}</strong>
+                <p>{% if LANGUAGE_CODE == 'ru' %}Дизайн-математика, рисунок, черчение{% elif LANGUAGE_CODE == 'en' %}Design-mathematics, drawing, drafting{% else %}Dizayn-matematika, rasm, chizmachilik{% endif %}</p>
               </div>
             </div>
             <div class="qabul-direction-item">
               <div class="direction-badge">4</div>
               <div>
-                <strong>{% ui "Xorijiy filologiya yo'nalishi" %}</strong>
-                <p>{% if LANGUAGE_CODE == 'ru' %}Английский язык · Родной язык · История{% elif LANGUAGE_CODE == 'en' %}English · Native language · History{% else %}Ingliz tili · Ona tili · Tarix{% endif %}</p>
+                <strong>{% if LANGUAGE_CODE == 'ru' %}3940001 — Иностранные языки{% elif LANGUAGE_CODE == 'en' %}3940001 — Foreign languages{% else %}3940001 — Xorijiy tillar{% endif %}</strong>
+                <p>{% if LANGUAGE_CODE == 'ru' %}Иностранный язык, родной язык и литература{% elif LANGUAGE_CODE == 'en' %}Foreign language, native language and literature{% else %}Xorijiy til, ona tili va adabiyot{% endif %}</p>
               </div>
             </div>
           </div>
@@ -105,7 +94,7 @@
             <li><span class="doc-num">1</span> {% ui '9-sinf shahodatnomasi (attestat) nusxasi' %}</li>
             <li><span class="doc-num">2</span> {% ui "Tug'ilganlik haqida guvohnoma yoki ID-karta nusxasi" %}</li>
             <li><span class="doc-num">3</span> {% ui "3×4 o'lchamdagi 6 dona rangli fotosurat" %}</li>
-            <li><span class="doc-num">4</span> {% ui "Tibbiy ma'lumotnoma (086-U shakl)" %}</li>
+            <li><span class="doc-num">4</span> {% ui "Ota-ona passport nusxasi" %}</li>
           </ul>
         </div>
 
@@ -118,23 +107,19 @@
           <p>{% ui "Savollaringiz bo'lsa, biz bilan bog'laning:" %}</p>
           <div class="qabul-contact-item">
             <span>📍</span>
-            <span>{% if LANGUAGE_CODE == 'ru' %}г. Самарканд, улица Джалол Джураев, дом 65{% elif LANGUAGE_CODE == 'en' %}65 Jalol Juraev Street, Samarkand{% else %}Samarqand shahar, Jalol Jo'raev ko'chasi, 65-uy{% endif %}</span>
+            <span>{% if LANGUAGE_CODE == 'ru' %}г. Самарканд, улица Джалол Джораев, 65{% elif LANGUAGE_CODE == 'en' %}65 Jalol Juraev Street, Samarkand{% else %}Samarqand shahar, Jalol Jo'raev ko'chasi, 65-uy{% endif %}</span>
           </div>
           <div class="qabul-contact-item">
             <span>📞</span>
-            <span>+998 66 237-12-34</span>
-          </div>
-          <div class="qabul-contact-item">
-            <span>📞</span>
-            <span>+998 66 237-56-78</span>
+            <span>+998 66 237-01-11</span>
           </div>
           <div class="qabul-contact-item">
             <span>✉️</span>
-            <span>info@samdtu-litsey.uz</span>
+            <span>samdaqi_al@mail.ru</span>
           </div>
           <div class="qabul-contact-item">
             <span>🕗</span>
-            <span>{% ui 'Ish vaqti' %}: {% ui 'Du–Ju, 8:00–17:00' %}</span>
+            <span>{% ui 'Ish vaqti' %}: {% if LANGUAGE_CODE == 'ru' %}Пн–Сб, 8:00–16:00{% elif LANGUAGE_CODE == 'en' %}Mon–Sat, 8:00–16:00{% else %}Du–Shanba, 8:00–16:00{% endif %}</span>
           </div>
         </div>
 
@@ -144,21 +129,22 @@
             <div class="step-circle">1</div>
             <div>
               <strong>{% ui 'Hujjat topshirish' %}</strong>
-              <p>{% ui 'Qabul komissiyasiga barcha talab etilgan hujjatlarni taqdim eting' %}</p>
+              <p>{% ui 'Hujjatlarni my.edu.uz platformasi orqali topshirish mumkin.' %}</p>
+              <p><a href="https://my.edu.uz/" target="_blank" rel="noopener">https://my.edu.uz/</a></p>
             </div>
           </div>
           <div class="qabul-step">
             <div class="step-circle">2</div>
             <div>
-              <strong>{% ui 'Birinchi bosqich — Yozma imtihon' %}</strong>
-              <p>{% ui "Tanlangan yo'nalish fanlari bo'yicha yozma sinov" %}</p>
+              <strong>{% ui 'Birinchi bosqich — Ijodiy ish' %}</strong>
+              <p>{% ui "Faqat Aniq fanlar-3 (Dizayn-matematika, rasm, chizmachilik) yönalishi uchun ijodiy ish." %}</p>
             </div>
           </div>
           <div class="qabul-step">
             <div class="step-circle">3</div>
             <div>
-              <strong>{% ui 'Ikkinchi bosqich — DTM test' %}</strong>
-              <p>{% ui "Davlat Test Markazi tomonidan o'tkaziladigan test sinovi" %}</p>
+              <strong>{% ui 'Ikkinchi bosqich — Test topshiriqlari' %}</strong>
+              <p>{% ui "Tanlangan yönaliş böyiça Bilim va malakalarni baholaş agentligi tamonidan test topshiriqlari." %}</p>
             </div>
           </div>
           <div class="qabul-step">

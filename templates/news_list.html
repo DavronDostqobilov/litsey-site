@@ -2,7 +2,7 @@
 {% load static %}
 {% load language_tags %}
 
-{% block title %}Yangiliklar — SamDAQI Akademik Litseyi{% endblock %}
+{% block title %}Yangiliklar — SamDTU Akademik Litseyi{% endblock %}
 
 {% block content %}
 <div class="container section-padding">
@@ -55,7 +55,7 @@
             <a href="{% url 'news_detail' slug=news.slug %}">{% localized news 'title' %}</a>
           </h3>
           <p class="news-summary">{% localized news 'summary' %}</p>
-          <a href="{% url 'news_detail' slug=news.slug %}" style="font-size: 13.5px; font-weight: 600; color: var(--primary-color);">{% ui "Batafsil o'qish &rarr;" %}</a>
+          <a href="{% url 'news_detail' slug=news.slug %}" style="font-size: 13.5px; font-weight: 600; color: var(--primary-color);">{% ui "Batafsil o'qish" %} &rarr;</a>
         </div>
       </div>
     {% empty %}

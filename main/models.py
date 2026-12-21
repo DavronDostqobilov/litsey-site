@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+from django.utils import timezone
 
 class Banner(models.Model):
     title = models.CharField(max_length=255, verbose_name="Sarlavha (O'zbekcha)")
@@ -57,7 +58,7 @@ class News(models.Model):
     content_en = models.TextField(default="", verbose_name="To'liq matn (Inglizcha)")
     is_featured = models.BooleanField(default=False, verbose_name="Muhim (Asosiy sahifada)")
     views_count = models.PositiveIntegerField(default=0, verbose_name="Ko'rishlar soni")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Yaratilgan vaqti")
+    created_at = models.DateTimeField(default=timezone.now, verbose_name="Yaratilgan vaqti")
 
     class Meta:
         verbose_name = "Yangilik"
@@ -71,6 +72,25 @@ class News(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class NewsImage(models.Model):
+    news = models.ForeignKey(
+        News,
+        on_delete=models.CASCADE,
+        related_name='gallery_images',
+        verbose_name="Yangilik",
+    )
+    image = models.ImageField(upload_to='news/gallery/', verbose_name="Rasm")
+    order = models.PositiveIntegerField(default=0, verbose_name="Tartib")
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = "Yangilik rasmi"
+        verbose_name_plural = "Yangilik rasmlari"
+
+    def __str__(self):
+        return f"{self.news.title} — rasm"
 
 
 class Leadership(models.Model):

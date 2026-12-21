@@ -46,8 +46,8 @@
           </a>
           <ul class="dropdown-menu">
             <li><a href="{% url 'leadership' %}" class="dropdown-link">{% ui 'Rahbariyat' %}</a></li>
-            <li><a href="{% url 'departments' %}" class="dropdown-link">{% ui "Kafedralar va Yo'nalishlar" %}</a></li>
-            <li><a href="{% url 'admission' %}" class="dropdown-link">{% ui 'Litsey nizomi va Odob-axloq qoidasi' %}</a></li>
+            <li><a href="{% url 'departments' %}" class="dropdown-link">{% ui "Kafedralar va yo'nalishlar" %}</a></li>
+            <li><a href="{% url 'admission' %}" class="dropdown-link">{% ui 'Litsey nizomi va odob-axloq qoidasi' %}</a></li>
           </ul>
         </li>
 
@@ -59,9 +59,9 @@
             </svg>
           </a>
           <ul class="dropdown-menu">
-            <li><a href="{% url 'olympiad' %}" class="dropdown-link">{% ui 'Dars va Imtihon jadvali' %}</a></li>
-            <li><a href="{% url 'olympiad' %}" class="dropdown-link">{% ui "To'garaklar va Klubatlar" %}</a></li>
-            <li><a href="{% url 'olympiad' %}" class="dropdown-link">{% ui 'Elektron Kutubxona' %}</a></li>
+            <li><a href="{% url 'olympiad' %}" class="dropdown-link">{% ui 'Dars va imtihon jadvali' %}</a></li>
+            <li><a href="{% url 'olympiad' %}" class="dropdown-link">{% ui "To'garaklar va klublar" %}</a></li>
+            <li><a href="https://www.ziyouz.com" class="dropdown-link">{% ui 'Elektron kutubxona' %}</a></li>
           </ul>
         </li>
 
@@ -80,8 +80,8 @@
             </svg>
           </a>
           <ul class="dropdown-menu">
-            <li><a href="{% url 'home' %}#stats" class="dropdown-link">{% ui 'Statistika va Yutuqlar' %}</a></li>
-            <li><a href="{% url 'contact' %}" class="dropdown-link">{% ui "Ochiq ma'lumotlar" %}</a></li>
+            <li><a href="{% url 'home' %}#stats" class="dropdown-link">{% ui 'Statistika va yutuqlar' %}</a></li>
+            <li><a href="{% url 'contact' %}" class="dropdown-link">{% ui "Murojaatlar" %}</a></li>
           </ul>
         </li>
 
@@ -94,17 +94,17 @@
             </svg>
           </a>
           <ul class="dropdown-menu">
-            <li><a href="{% url 'state_symbols_detail' symbol_type='flag' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi Davlat Bayrog'i" %}</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='emblem' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi Davlat Gerbi" %}</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='anthem' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi Davlat Madhiyasi" %}</a></li>
-            <li><a href="{% url 'state_symbols_detail' symbol_type='constitution' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi Konstitutsiyasi" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='flag' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi davlat bayrog'i" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='emblem' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi davlat gerbi" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='anthem' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi davlat madhiyasi" %}</a></li>
+            <li><a href="{% url 'state_symbols_detail' symbol_type='constitution' %}" class="dropdown-link">{% ui "O'zbekiston Respublikasi konstitutsiyasi" %}</a></li>
           </ul>
         </li>
 
         <li class="nav-item">
           <a href="{% url 'qabul' %}"
             class="nav-link {% if request.resolver_match.url_name == 'qabul' %}active{% endif %}">
-            {% ui 'Qabul 2026-2027' %}
+            {% ui 'Qabul 2027-2028' %}
           </a>
         </li>
 
@@ -188,20 +188,25 @@
         <div class="footer-col">
           <h4>{% ui "Bog'lanish" %}</h4>
           <p style="font-size: 13.5px; color: #cbd5e1; margin-bottom: 10px;">
-            📍 {% if LANGUAGE_CODE == 'ru' %}г. Самарканд, улица Дагбитская, дом 45{% elif LANGUAGE_CODE == 'en' %}45 Dagbitskaya Street, Samarkand{% else %}Samarqand shahri, Dagbitskaya ko'chasi 45-uy{% endif %}
+            📍 {% if LANGUAGE_CODE == 'ru' %}г. Самарканд, улица Джалола Жураева, дом 65{% elif LANGUAGE_CODE == 'en' %}65 Jalol Jurayev Street, Samarkand{% else %}Samarqand şahri, Jalol Jurayev köçasi 65-uy{% endif %}
           </p>
           <p style="font-size: 13.5px; color: #cbd5e1; margin-bottom: 10px;">
-            📞 +998 66 237-12-34 / +998 66 237-56-78
+            📞 +998 66 237 01 11
           </p>
           <p style="font-size: 13.5px; color: #cbd5e1;">
-            ✉️ info@samdaqi-litsey.uz
+            ✉️ samdaqi_al@mail.ru
+          </p><br>
+          <p style="font-size: 13.5px; color: #cbd5e1;">
+            <a href="https://t.me/SamDAQI_AL" target="_blank" style="color: #cbd5e1; text-decoration: none;">
+     Telegram: SamDAQI_AL
+  </a>
           </p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Mirzo Ulug'bek nomidagi Samarqand Davlat Texnika Universiteti Akademik Litseyi.
-          {% ui 'Barcha huquqlar himoyalangan.' %}</p>
+        <p>&copy; 2026 {% ui "Mirzo Uluğbek nomidagi Samarqand davlat texnika universiteti akademik litseyi." %}
+          {% ui "Barcha huquqlar himoyalangan." %}</p>
       </div>
     </div>
   </footer>
