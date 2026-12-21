@@ -17,9 +17,9 @@
     {% for leader in members %}
       <div class="leader-card" style="padding: 30px;">
         {% if leader.photo %}
-          <img src="{{ leader.photo.url }}" alt="{{ leader.full_name }}" class="leader-photo" style="width: 140px; height: 140px;">
+          <img src="{{ leader.photo.url }}" alt="{{ leader.full_name }}" class="leader-photo">
         {% else %}
-          <img src="{% static 'images/logo.png' %}" alt="{{ leader.full_name }}" class="leader-photo" style="width: 140px; height: 140px;">
+          <img src="{% static 'images/logo.jpg' %}" alt="{{ leader.full_name }}" class="leader-photo">
         {% endif %}
         <h3 class="leader-name" style="font-size: 19px;">{{ leader.full_name }}</h3>
         <div class="leader-position" style="font-size: 14px;">{% localized leader 'position' %}</div>

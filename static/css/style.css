@@ -600,12 +600,15 @@ img {
 }
 
 .leader-photo {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
+  width: 180px;
+  height: 210px;
+  border-radius: 6px;
   object-fit: cover;
+  object-position: top center;
   margin: 0 auto 16px auto;
-  border: 3px solid var(--primary-color);
+  border: 1px solid rgba(92, 111, 78, 0.18);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  background: #ffffff;
 }
 
 .leader-name {
