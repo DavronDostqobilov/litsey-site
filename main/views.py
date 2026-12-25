@@ -8,8 +8,7 @@ from .models import (
 
 def home_view(request):
     banners = Banner.objects.filter(is_active=True)
-    featured_news = News.objects.filter(is_featured=True)[:3]
-    latest_news = News.objects.all()[:6]
+    latest_news = News.objects.filter(is_featured=True)[:6]
     leadership_members = Leadership.objects.all()[:4]
     departments = Department.objects.all()
     active_olympiads = Olympiad.objects.filter(is_active=True)[:3]
@@ -17,7 +16,6 @@ def home_view(request):
 
     context = {
         'banners': banners,
-        'featured_news': featured_news,
         'latest_news': latest_news,
         'leadership_members': leadership_members,
         'departments': departments,

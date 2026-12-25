@@ -3,7 +3,7 @@ from django.conf import settings
 from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import reverse
 
-from .models import Banner
+from .models import Banner, News
 
 
 class LocalizedContentTests(SimpleTestCase):
@@ -68,6 +68,29 @@ class NewUzbekAlphabetUITests(SimpleTestCase):
 
 
 class SiteLanguageTests(TestCase):
+	def test_home_page_only_lists_featured_news(self):
+		News.objects.create(
+			title='Featured news',
+			slug='featured-news',
+			image='news/featured.jpg',
+			summary='Featured summary',
+			content='Featured content',
+			is_featured=True,
+		)
+		News.objects.create(
+			title='Regular news',
+			slug='regular-news',
+			image='news/regular.jpg',
+			summary='Regular summary',
+			content='Regular content',
+			is_featured=False,
+		)
+
+		response = self.client.get('/')
+
+		self.assertContains(response, 'Featured news')
+		self.assertNotContains(response, 'Regular news')
+
 	def test_main_pages_render_in_all_supported_languages(self):
 		paths = [
 			'/', '/yangiliklar/', '/rahbariyat/', '/kafedralar/',
